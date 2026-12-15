@@ -1,15 +1,16 @@
 import { User } from "../models/user.model.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
-import { ApiError } from "../utils/apiError.js";
 import { comparePassword, hashPassword } from "../utils/userPassword.js";
-import { ApiResponse } from "../utils/apiResponse.js";
+
 import {
   loginUserSchema,
   registerUserSchema,
 } from "../validator/auth.validator.js";
 import { genarateAccessAndRefreshToken } from "../utils/genarateAccess&RefreshToken.js";
+import { ApiError } from "../utils/ApiError.js";
+import { ApiResponse } from "../utils/ApiResponse.js";
 
-// Create Profile
+// Create User
 const registerUser = asyncHandler(async (req, res) => {
   const result = registerUserSchema.safeParse(req.body);
 
@@ -50,7 +51,7 @@ const registerUser = asyncHandler(async (req, res) => {
   );
 });
 
-// Login Profile
+// Login User
 const loginUser = asyncHandler(async (req, res) => {
   const result = loginUserSchema.safeParse(req.body);
 
@@ -103,6 +104,24 @@ const loginUser = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, userInfo, "User Logged in Successfully"));
 });
 
+// Logout User
+const logoutUser = asyncHandler(async (req, res) => {
+  await User.findByIdAndDelete(
+    req.user._id,
+    { $set: { accessToken: undefined } },
+    { runValidator: "after" },
+  );
 
+  const cookieOptions = {
+    httpOnly: true,
+    secure: true,
+  };
 
-export { registerUser, loginUser };
+  return res
+    .status(200)
+    .clearCookie("accessToken", cookieOptions)
+    .clearCookie("refreshToken", cookieOptions)
+    .json(new ApiResponse(200, true, "User Logged out Successfully"));
+});
+
+export { registerUser, loginUser, logoutUser };
