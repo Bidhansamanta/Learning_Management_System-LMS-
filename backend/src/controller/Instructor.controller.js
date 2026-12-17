@@ -5,6 +5,8 @@ import { InstuctorApplication } from "../models/instuctor.model.js";
 import { User } from "../models/user.model.js";
 import nodemailer from "nodemailer";
 
+
+// Request for Instructor Role
 const requestForInstructorRole = asyncHandler(async (req, res) => {
   const { bio, expertise, experience, portfolioUrl } = req.body;
 
@@ -90,5 +92,6 @@ const requestForInstructorRole = asyncHandler(async (req, res) => {
     throw new ApiError("Error while creating Requested Instuctor");
   }
 });
+
 
 export { requestForInstructorRole };

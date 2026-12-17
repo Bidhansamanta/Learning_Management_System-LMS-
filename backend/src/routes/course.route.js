@@ -1,5 +1,9 @@
 import { Router } from "express";
-import { createCourse } from "../controller/course.controller.js";
+import {
+  createCourse,
+  getAllPublishedCourses,
+  getCourseByUniqueId,
+} from "../controller/course.controller.js";
 import { checkRole, verifyJWT } from "../middleware/verifyJWT.js";
 import { upload } from "../middleware/multer.js";
 
@@ -14,5 +18,9 @@ router.route("/create-course").post(
   ]),
   createCourse,
 );
+
+router.route("/all-published-course").get(getAllPublishedCourses);
+
+router.route("/get-course-byId/:courseId").get(getCourseByUniqueId);
 
 export default router;

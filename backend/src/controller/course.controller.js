@@ -64,4 +64,49 @@ const createCourse = asyncHandler(async (req, res) => {
     );
 });
 
-export { createCourse };
+// ALl Published Course
+const getAllPublishedCourses = asyncHandler(async (req, res) => {
+  const allCourse = await Course.find();
+
+  const filteredCourse = allCourse.filter(
+    (item) => item.statusOfTheCourse === "published",
+  );
+
+  return res
+    .status(200)
+    .json(
+      new ApiResponse(200, filteredCourse, "All course fetched successfully"),
+    );
+});
+
+// Get Course By Unique Name OR Id
+const getCourseByUniqueId = asyncHandler(async (req, res) => {
+  const { courseId } = req.params;
+
+  if (!courseId) {
+    throw new ApiError(400, "No Course Found with the provided Course Details");
+  }
+
+  const inquiredCourse = await Course.findById(courseId);
+
+  if (!inquiredCourse) {
+    throw new ApiError(400, "No Course Found with the provided Course Details");
+  }
+
+  const courseDetails = {
+    courseName: inquiredCourse.title,
+    courseDetails: inquiredCourse.description,
+  };
+
+  return res
+    .status(200)
+    .json(
+      new ApiResponse(
+        200,
+        courseDetails,
+        "Course Details Fetched Successfully",
+      ),
+    );
+});
+
+export { createCourse, getAllPublishedCourses, getCourseByUniqueId };
