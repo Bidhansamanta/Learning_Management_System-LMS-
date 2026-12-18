@@ -6,14 +6,14 @@ import jwt from "jsonwebtoken";
 const verifyJWT = async (req, res, next) => {
   try {
     const token =
-      req.cookies?.refreshToken ||
+      req.cookies?.accessToken ||
       req.header("Authorization").replace("Bearer ", "");
 
     if (!token) {
       throw new ApiError(400, "Unauthorized User Please Login First");
     }
 
-    const decodedToken = jwt.verify(token, process.env.REFRESHTOKEN_SECRET);
+    const decodedToken = jwt.verify(token, process.env.ACCESSTOKEN_SECRET);
 
     const user = await User.findById(decodedToken?.id);
 

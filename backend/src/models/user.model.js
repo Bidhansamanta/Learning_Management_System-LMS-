@@ -36,8 +36,8 @@ const userSchema = new Schema(
     },
     role: {
       type: String,
-      enum: ["admin", "instructor", "student"],
-      default: "student",
+      enum: ["admin", "instructor", "student", "user"],
+      default: "user",
       index: true,
     },
     forgetPasswordToken: {

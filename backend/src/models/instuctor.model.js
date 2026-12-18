@@ -1,9 +1,9 @@
-import mongoose, { model, Schema } from "mongoose";
+import { model, Schema } from "mongoose";
 
 const instructorApplicationSchema = new Schema(
   {
     user: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: Schema.Types.ObjectId,
       ref: "User",
       required: true,
       index: true,
@@ -19,7 +19,7 @@ const instructorApplicationSchema = new Schema(
       trim: true,
     },
     experience: {
-      String,
+      type: String,
       required: true,
       trim: true,
     },
@@ -38,7 +38,7 @@ const instructorApplicationSchema = new Schema(
       trim: true,
     },
     reviewdBy: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: Schema.Types.ObjectId,
       ref: "User",
     },
     reviewdAt: {
